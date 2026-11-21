@@ -1,0 +1,15 @@
+services:
+  rehearsal:
+    build: .
+    image: device-reg-rehearsal
+    ports:
+      - "8000:8000"
+    # 确保容器内 IPv6 可用（样例端需要真实 IPv6 套接字）
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=0
+    environment:
+      # 样例云端监听端口（IPv4/IPv6 同端口、各自独立套接字）
+      SAMPLE_PORT: "9443"
+      # 设备端拨号目标（默认本机回环，双栈都在同一容器内演练）
+      V6_TARGET: "::1"
+      V4_TARGET: "127.0.0.1"
